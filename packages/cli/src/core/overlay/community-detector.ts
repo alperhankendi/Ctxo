@@ -64,20 +64,13 @@ export class CommunityDetector {
       gph.addNode(node.symbolId);
     }
 
-    // Collapse directed edges to undirected weights. A→B and B→A contribute to same undirected edge.
-    const weightByPair = new Map<string, number>();
+    // Count both directions on the same edge without serializing opaque symbol IDs.
     for (const edge of graph.allEdges()) {
       if (edge.from === edge.to) continue;
       if (DATA_EDGE_KINDS.has(edge.kind)) continue;
       if (!gph.hasNode(edge.from) || !gph.hasNode(edge.to)) continue;
       const [a, b] = edge.from < edge.to ? [edge.from, edge.to] : [edge.to, edge.from];
-      const key = `${a}|${b}`;
-      weightByPair.set(key, (weightByPair.get(key) ?? 0) + 1);
-    }
-
-    for (const [key, weight] of weightByPair) {
-      const [from, to] = key.split('|') as [string, string];
-      gph.addEdge(from, to, { weight });
+      gph.updateEdge(a, b, ({ weight = 0 }) => ({ weight: weight + 1 }));
     }
 
     if (gph.size === 0) {
