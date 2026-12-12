@@ -99,6 +99,26 @@ describe('IndexCommand contexts view', () => {
     expect(lines).toContainEqual(expect.stringMatching(/^\[ctxo\] Contexts view: 1 candidates cover 3\/6 files \(50%\), 0 hubs, 3 unclustered$/));
   });
 
+  it('writes community and contexts snapshots for a TypeScript test title containing a pipe', async () => {
+    const file = 'src/billing/__tests__/a.test.ts';
+    project.write(
+      file,
+      "import { a } from '../a';\n\nit('returns number | undefined', () => { a(); });\n",
+    );
+    project.commit('test: use a union type in the test title');
+
+    await new IndexCommand(project.dir).run();
+
+    const snapshotPath = join(project.dir, '.ctxo', 'index', 'communities.json');
+    const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf-8'));
+    expect(snapshot.communities).toContainEqual(expect.objectContaining({
+      symbolId: `${file}::returns number | undefined::function`,
+    }));
+    expect(readView(project.dir).candidates).toContainEqual(expect.objectContaining({
+      label: 'src/billing',
+    }));
+  });
+
   it('a second index run on the same commit leaves contexts-view.json byte-identical and unwritten', async () => {
     await new IndexCommand(project.dir).run();
     const path = viewPath(project.dir);
