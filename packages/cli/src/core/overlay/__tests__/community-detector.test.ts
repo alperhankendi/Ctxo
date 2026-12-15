@@ -112,6 +112,21 @@ describe('CommunityDetector', () => {
     expect(result.communities).toHaveLength(2);
   });
 
+  it('keeps pipes in symbol IDs when grouping calls in both directions', () => {
+    const graph = new SymbolGraph();
+    const testId = 'src/lookup.test.ts::returns number | undefined::function';
+    const targetId = 'src/lookup.ts::lookup::function';
+    for (const id of [testId, targetId]) graph.addNode(makeNode(id));
+    graph.addEdge({ from: testId, to: targetId, kind: 'calls' });
+    graph.addEdge({ from: targetId, to: testId, kind: 'calls' });
+
+    const result = new CommunityDetector().detect(graph, pagerankFor(graph));
+
+    expect(result.communities.map((entry) => entry.symbolId)).toEqual([testId, targetId]);
+    expect(new Set(result.communities.map((entry) => entry.communityId)).size).toBe(1);
+    expect(result.crossClusterEdges).toBe(0);
+  });
+
   it('labels a cluster by its common path prefix', () => {
     const detector = new CommunityDetector();
     const graph = buildMultiClusterGraph();
