@@ -52,7 +52,7 @@ Full-stack analytics UI with eight views: File Tree, Heatmap, Co-Changes, Timeli
 
 ## Dependency Graph
 
-`ctxo visualize` generates a self-contained HTML from your `.ctxo/` index. Interactive force-directed graph with PageRank sizing, layer coloring, blast radius on click, and dark/light theme.
+`ctxo visualize` generates a single HTML file from your `.ctxo/` index. The force-directed graph is drawn on the GPU (three.js WebGPU, with WebGL 2 as the fallback), so graphs of more than 10,000 symbols stay smooth. Arrows show the direction of every dependency. PageRank sizing, layer coloring, blast radius on click, and dark/light theme.
 
 ![Dependency Graph](docs/img/visualize-00-light.png)
 

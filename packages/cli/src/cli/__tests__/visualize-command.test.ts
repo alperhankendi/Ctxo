@@ -50,7 +50,7 @@ describe('VisualizeCommand', () => {
 
     const html = readFileSync(outputPath, 'utf-8');
     expect(html).toContain('Ctxo Dependency Graph');
-    expect(html).toContain('vis-network');
+    expect(html).toContain('three.webgpu.js');
 
     // Verify CTXO_DATA is embedded (not the null placeholder)
     expect(html).not.toContain('/*__CTXO_DATA__*/null');
@@ -174,7 +174,7 @@ describe('VisualizeCommand', () => {
 
     expect(existsSync(customOutput)).toBe(true);
     const html = readFileSync(customOutput, 'utf-8');
-    expect(html).toContain('vis-network');
+    expect(html).toContain('three.webgpu.js');
   });
 
   it('edges reference valid node IDs', async () => {

@@ -6,6 +6,29 @@ From 0.7.0 onwards, Ctxo ships as a pnpm monorepo (ten packages today). Per-pack
 
 ## [Unreleased]
 
+**`ctxo visualize` draws on the GPU and shows the direction of every dependency (`@ctxo/cli`).**
+
+### Changed (visualize)
+
+- The page uses three.js 0.187 (`WebGPURenderer`, WebGL 2 as the fallback) instead of vis-network, whose layout and
+  canvas drawing blocked the page on large graphs. Nodes, edges and arrowheads are three instanced draw calls that read
+  positions from a texture; the Barnes-Hut layout runs in a web worker. Measured on an index of 12,951 symbols and
+  28,461 edges: laid out about 3 s after opening, about 4 ms per frame while zooming.
+- Arrowheads are drawn at the border of the target, parallel edges and cycles fan out, a recursive symbol gets a loop,
+  and arrows move from source to target along the edges of the selected or hovered symbol.
+- New look: lit nodes with a separate community ring, soft color clouds behind the larger communities, edges that gain
+  strength towards their target, a dot grid, labels sized by importance, and reworked panels in both themes.
+- Selecting a symbol fades everything but its neighbors. Its blast radius is counted over adjacency lists, no longer by
+  scanning every edge per visited symbol.
+- three.js is loaded from unpkg at a pinned version with integrity hashes (vis-network was unpinned).
+  `?renderer=webgl` forces WebGL 2, and the page says so when three.js or a GPU is unavailable.
+
+### Fixed (visualize)
+
+- The layer, community, anti-pattern and dead-code filters combine; before, the community filter and the others undid
+  each other.
+  The stats line counts the visible symbols and edges.
+
 **Gate only the boundary violations a branch adds (`@ctxo/domain`, `@ctxo/cli`).**
 
 ### Added (domain)

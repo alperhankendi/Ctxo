@@ -51,8 +51,10 @@ static HTML file and opens it in your browser.
 ![Visualizer full view](/img/visualize-00-light.png)
 
 The graph layout is force-directed: symbols cluster by connectivity, edges show
-imports / calls / extends / implements / uses. Node size scales with PageRank
-(centrality), colour encodes dead-code status.
+imports / calls / extends / implements / uses, and an arrowhead at the end of each
+edge points at what the symbol depends on. Node size scales with PageRank
+(centrality), colour encodes the architectural layer. It is drawn on the GPU (WebGPU, or
+WebGL 2), so large codebases stay smooth.
 
 ## Dashboard
 
