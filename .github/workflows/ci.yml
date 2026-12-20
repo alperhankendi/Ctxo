@@ -27,7 +27,7 @@ jobs:
         with:
           version: 10.9.0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -59,7 +59,7 @@ jobs:
         with:
           version: 10.9.0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
@@ -86,7 +86,7 @@ jobs:
           pnpm --filter @ctxo/lang-csharp test --project unit
 
       - name: Unit Test Report
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always() && github.event_name != 'pull_request'
         with:
           name: Unit Test Results (Node ${{ matrix.node-version }})
@@ -95,7 +95,7 @@ jobs:
           fail-on-error: true
 
       - name: Unit Test Report (PR)
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always() && github.event_name == 'pull_request'
         with:
           name: Unit Test Results (Node ${{ matrix.node-version }})
@@ -154,7 +154,7 @@ jobs:
         with:
           version: 10.9.0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -205,7 +205,7 @@ jobs:
         with:
           version: 10.9.0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -266,7 +266,7 @@ jobs:
         with:
           version: 10.9.0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -307,7 +307,7 @@ jobs:
         with:
           version: 10.9.0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -325,7 +325,7 @@ jobs:
         run: pnpm --filter @ctxo/domain test:e2e
 
       - name: E2E Test Report
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always() && github.event_name != 'pull_request'
         with:
           name: E2E Test Results
@@ -334,7 +334,7 @@ jobs:
           fail-on-error: true
 
       - name: E2E Test Report (PR)
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always() && github.event_name == 'pull_request'
         with:
           name: E2E Test Results
